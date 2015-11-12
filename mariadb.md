@@ -1,10 +1,9 @@
 # The mariadb container
 
-The mariadb container can be started with `mariadb/run.sh`.
-`run.sh` starts an instance of [mariadb:latest](https://hub.docker.com/_/mariadb/),
+`mariadb/run.sh` starts an instance of [mariadb:latest](https://hub.docker.com/_/mariadb/),
 passing it a root password and a database name.
 If the container runs it will have a name in the form of `lingdb.mariadb.$(date -I).$(pwgen 5 1)`.
-This makes sure that for every instance of the container we will know the date it was started and that containers from the same date have different suffixes.
+This makes sure that for every instance of the container we will know the date it was started and that containers from the same date have different names.
 If an exited container with a name that has `lingdb.mariadb` as a prefix is found,
 the volumes of that container will be reused,
 so that the database turns out to be the same after a possible update or restart of the container.
