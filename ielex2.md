@@ -22,7 +22,7 @@ All images used for the ielex2 container are created from the
 You need a checked out version of the ielex2 repository residing in `ielex2/stage1/ielex2/`. If that directroy doesn't exist you'll need to create it (by cloning the repository).
 This version of the code will be used by `ielex2/stage1/build.sh`.
 
-You'll also need a running [lingdb.postgres](postgres.md) container for
+You'll also need a running [lingdb.postgres](postgres) container for
 both `ielex2/stage1/run.sh` and `ielex2/stage2/run.sh`.
 
 ### build.sh
@@ -95,4 +95,4 @@ The started container will be linked against the latest running instance of `lin
 It is possible to pass a `test` parameter to `run.sh`
 in which case the newly started container will be linked to `127.0.0.1:8080`
 to make it available for local testing without having to worry about
-[lingdb.nginx](nginx.md) instances.
+[lingdb.nginx](nginx) instances.
