@@ -4,16 +4,16 @@
 The reasoning here is that the ielex2 container currently doesn't have fully automated builds.
 This means that manual intervention is required, and during the build process for the ielex2 container 3 images will be created:
 
-* `lingdb.ielex2.stage0`
-* `lingdb.ielex2.stage1`
-* `lingdb.ielex2.stage2`
+* `lingdb/ielex2_stage0`
+* `lingdb/ielex2_stage1`
+* `lingdb/ielex2_stage2`
 
 The `ielex2/stage1` directory is used to build the `{stage0,stage1}` images,
 where manual intervention is required to build `stage1` from `stage0`.
 The `ielex2/stage2` directory does some additional setup on top of the `stage1` image, and has the `run.sh` script for starting the completed ielex2 container.
 
 All images used for the ielex2 container are created from the
-[anaconda](https://hub.docker.com/r/continuumio/anaconda/) base image.
+[anaconda:latest](https://hub.docker.com/r/continuumio/anaconda/) base image.
 
 ## The ielex2/stage1 setup
 
@@ -22,7 +22,7 @@ All images used for the ielex2 container are created from the
 You need a checked out version of the ielex2 repository residing in `ielex2/stage1/ielex2/`. If that directroy doesn't exist you'll need to create it (by cloning the repository).
 This version of the code will be used by `ielex2/stage1/build.sh`.
 
-You'll also need a running [lingdb.postgres](postgres) container for
+You'll also need a running [lingdb/postgres](postgres) container for
 both `ielex2/stage1/run.sh` and `ielex2/stage2/run.sh`.
 
 ### build.sh
@@ -41,11 +41,12 @@ At the end of the `Dockerfile` `configIELex2.sh` is executed and uses `pip insta
 It may be useful to have the copy+sed procedure from `ielex2/stage1/build.sh`
 happen in `configIELex2.sh` in the future.
 
-The result of this build process is the `lingdb.ielex2.stage0` image.
+The result of this build process is the `lingdb/ielex2_stage0` image.
 
 ### run.sh
 
-Executing `ielex2/stage1/run.sh` executes a bash in an instance of the `lingdb.ielex2.stage0` image. Changes done in this environment will be commited as the `lingdb.ielex2.stage1` image once the process terminates.
+Executing `ielex2/stage1/run.sh` executes a bash in an instance of the `lingdb/ielex2_stage0` image.
+Changes done in this environment will be commited as the `lingdb/ielex2_stage1` image once the process terminates.
 This allows us to perform the manual setup steps on the basis of the `stage0` image.
 
 Besides the [notes](https://github.com/lingdb/container/blob/master/ielex2/stage1/2015-11-12.notes)
@@ -63,19 +64,19 @@ the usual setup steps are:
 9. Exit python shell
 10. Exit docker bash
 
-### Patching `lingdb.ielex2.stage1`
+### Patching `lingdb/ielex2_stage1`
 
 During a development session `2015-11-12` it became appararent that it may be helpful to tweak the `stage1` setup in short iterations.
 While it's certainly best to avoid this step it may be necessary and is thus documented here.
 
 To patch the `stage1` image in place the following steps can be performed:
 
-1. Run `$ docker run -it lingdb.ielex2.stage1 bash` on the host machine.
+1. Run `$ docker run -it lingdb/ielex2_stage1 bash` on the host machine.
    This will open a bash in the container that allows you to modify the `stage1` image.
 2. After the modification exit the shell and use `$ docker ps -a` to find the
    `CONTAINER ID` of the container that just exited and used the `stage1` image.
 3. Commit this container as the new `stage1` image using a command like
-   `$ docker commit <containerId> lingdb.ielex2.stage1`.
+   `$ docker commit <containerId> lingdb/ielex2_stage1`.
    Remember that it's necessary to rebuild the `stage2` image afterwards
    and restart the according containers to propagate the change.
 
@@ -83,16 +84,16 @@ To patch the `stage1` image in place the following steps can be performed:
 
 ### build.sh
 
-Executing `ielex2/stage2/build.sh` uses the `lingdb.ielex2.stage1:latest` image to build the `lingdb.ielex2.stage2` image.
+Executing `ielex2/stage2/build.sh` uses the `lingdb/ielex2_stage1:latest` image to build the `lingdb/ielex2_stage2` image.
 This is done by simply copying `ielex2/stage2/entrypoint.sh` to `/`
 and setting it as the entrypoint.
 
 ### run.sh
 
-`ielex2/stage2/run.sh` starts an instance of the `lingdb.ielex2.stage2` image
-with a name in the form of `$imageName.$(date -I).$(pwgen 5 1)`.
-The started container will be linked against the latest running instance of `lingdb.postgres`.
+`ielex2/stage2/run.sh` starts an instance of the `lingdb/ielex2_stage2` image
+with a name in the form of `$imageName_$(date -I)_$(pwgen 5 1)`.
+The started container will be linked against the latest running instance of `lingdb/postgres`.
 It is possible to pass a `test` parameter to `run.sh`
 in which case the newly started container will be linked to `127.0.0.1:8080`
 to make it available for local testing without having to worry about
-[lingdb.nginx](nginx) instances.
+[lingdb/nginx](nginx) instances.
