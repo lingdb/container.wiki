@@ -1,0 +1,1 @@
+# The vagrant.all setup
