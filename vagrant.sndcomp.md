@@ -24,17 +24,19 @@ it is necessary to get the following software installed and follow the provided 
 3. Obtain a recent database dump for the soundcomparisons website,
 and place it in the project directory under `mariadb/create` making sure it's named `dump.sql`.
 
-4. Download and install [VirtualBox](https://www.virtualbox.org/).
+4. Obtain a `client_secrets.json` file as described for the [lingdb/sndcomp](sndcomp) container and place it in the `sndcomp` directory.
+
+5. Download and install [VirtualBox](https://www.virtualbox.org/).
 VirtualBox will be used together with Vagrant to provide a [virtual machine](https://en.wikipedia.org/wiki/Virtual_machine) that will provide the website.
 
-5. Download and install [Vagrant](https://www.vagrantup.com/downloads.html).
+6. Download and install [Vagrant](https://www.vagrantup.com/downloads.html).
    Vagrant is the tool that will allow us to setup and start the virtual machine in VirtualBox.
 
-6. Perform `vagrant up` in the `vagrant.sndcomp` folder of the project directory.
+7. Perform `vagrant up` in the `vagrant.sndcomp` folder of the project directory.
    This step builds the virtual machine if necessary and starts it,
    so it can also be used to start the virtual machine after rebooting.
 
-7. Open a browser and visit `http://localhost:8080`.
+8. Open a browser and visit `http://localhost:8080`.
    The website should load and work now.
 
 ### Updates
