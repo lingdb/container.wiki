@@ -8,6 +8,7 @@ To use this setup the following steps are necessary:
 1. Place a `dump.sql` inside the [postgres/create](https://github.com/lingdb/container/wiki/postgres) container.
 2. Use `vagrant up` to provision the Vagrant container.
 3. Access the postgres instance with the following settings:
+
    Thing    | Setting
    -------- | -------
    Hostname | `localhost:5432`
