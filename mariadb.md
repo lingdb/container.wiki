@@ -1,7 +1,8 @@
 # The mariadb container
 
-`mariadb/run.sh` starts an instance of [mariadb:latest](https://hub.docker.com/_/mariadb/),
-passing it a root password and a database name.
+`mariadb/build.sh` builds the `lingdb/mariadb` container, which is essentially the same as the [mariadb:latest](https://hub.docker.com/_/mariadb/) container
+with a bit of labels.
+`mariadb/run.sh` starts an instance of the container passing it the password defined in the [secrets](secrets) directory.
 If the container runs it will have a name in the form of `lingdb_mariadb_$(date -I)_$(pwgen 5 1)`.
 This makes sure that for every instance of the container we will know the date it was started and that containers from the same date have different names.
 If an exited container with a name that has `lingdb_mariadb` as a prefix is found,
@@ -44,3 +45,18 @@ The backup script runs a loop that performs these steps:
 ### run.sh
 
 `mariadb/backup/run.sh` starts the `lingdb/mariadb_backup` container linking it against a running `lingdb_mariadb` container.
+
+## Accessing the database
+
+To access the mariadb database from outside the container, the following steps are necessary:
+
+1. Use `$ docker ps` to obtain a list of all running containers, and find the `lingdb/mariadb` container that you want to connect to.
+   This container will have a name like `lingdb_mariadb_2015-12-24_xa5Ph`.
+
+2. Use `$ docker exec -it lingdb_mariadb_2015-12-24_xa5Ph ip a` to execute `ip a` inside the choosen container and obtain its IP address.
+
+3. Have a look at `/srv/container/secrets/secrets` to obtain the root password.
+
+4. Use the root password, the `root` user and port `3306` to connect to the mariadb container,
+   but note that the docker network that the container lives in is only accessible local to the server,
+   so you'll likely need to tunnel there.
