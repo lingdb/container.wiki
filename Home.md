@@ -4,6 +4,7 @@ The basic introduction to the repository can be found in it's [README.md](https:
 but container specific settings will be found here.
 
 On the lingdb server the container setup will reside in `/srv/container` following the [FHS](http://www.pathname.com/fhs/pub/fhs-2.3.html#SRVDATAFORSERVICESPROVIDEDBYSYSTEM).
+For teardown in the event of transitioning away from this setup please rever to the [teardown](teardown) page.
 
 For lingdb images and containers we follow the following naming conventions:
 
