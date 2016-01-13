@@ -1,5 +1,7 @@
 # The vagrant.sndcomp setup
 
+Note that this is only available on the `vagrant` branch.
+
 The `vagrant.sndcomp` directory provides setup data for [Vagrant](https://www.vagrantup.com/) that make it possible
 to demo the soundcomparisons website from a local machine independant of the installed operating system.
 While Linux users may directly use the [docker](https://www.docker.com/) setup,
