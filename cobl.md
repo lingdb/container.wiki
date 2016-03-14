@@ -14,7 +14,7 @@ The `CoBl/stage2` directory does some additional setup on top of the `stage1` im
 and has the `run.sh` script for starting the completed CoBL container.
 
 All images used for the CoBL container are created from the
-[anaconda:latest](https://hub.docker.com/r/continuumio/anaconda/) base image.
+[node:latest](https://hub.docker.com/_/node/) base image.
 
 ## The CoBL/stage1 setup
 
